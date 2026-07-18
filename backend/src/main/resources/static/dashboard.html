@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Personal Finance Tracker</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 sidebar d-none d-md-block px-0">
+                <div class="sidebar-logo text-center py-4">
+                    <i class="bi bi-wallet2 me-2"></i>Finance Tracker
+                </div>
+                <div class="nav-menu">
+                    <a href="dashboard.html" class="nav-item-link active"><i class="bi bi-speedometer2"></i> Dashboard</a>
+                    <a href="income.html" class="nav-item-link"><i class="bi bi-cash-stack"></i> Income</a>
+                    <a href="expense.html" class="nav-item-link"><i class="bi bi-credit-card"></i> Expenses</a>
+                    <a href="reports.html" class="nav-item-link"><i class="bi bi-bar-chart-line"></i> Reports</a>
+                    <a href="profile.html" class="nav-item-link"><i class="bi bi-person-circle"></i> Profile</a>
+                    <hr class="text-white-50 my-4">
+                    <a href="#" onclick="performLogout()" class="nav-item-link text-danger"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="col-md-9 col-lg-10 ms-sm-auto px-md-4 bg-light" style="min-height: 100vh;">
+                <!-- Top Navbar Mobile -->
+                <nav class="navbar navbar-expand-md navbar-light top-navbar d-md-none px-3 py-2 mt-2 rounded glass-card">
+                    <a class="navbar-brand fw-bold text-primary" href="#"><i class="bi bi-wallet2 me-2"></i>Tracker</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="sidebarMenu">
+                        <div class="nav-menu px-0 py-2">
+                            <a href="dashboard.html" class="nav-item-link active"><i class="bi bi-speedometer2"></i> Dashboard</a>
+                            <a href="income.html" class="nav-item-link"><i class="bi bi-cash-stack"></i> Income</a>
+                            <a href="expense.html" class="nav-item-link"><i class="bi bi-credit-card"></i> Expenses</a>
+                            <a href="reports.html" class="nav-item-link"><i class="bi bi-bar-chart-line"></i> Reports</a>
+                            <a href="profile.html" class="nav-item-link"><i class="bi bi-person-circle"></i> Profile</a>
+                            <a href="#" onclick="performLogout()" class="nav-item-link text-danger"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Page Header -->
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-4 pb-2 mb-3 border-bottom">
+                    <div>
+                        <h1 class="h2">Financial Dashboard</h1>
+                        <p class="text-muted-custom mb-0">Hello, <span class="user-name-display fw-semibold text-primary">User</span>! Welcome back.</p>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="text-end d-none d-sm-block">
+                            <small class="text-muted d-block">Logged in as</small>
+                            <span class="user-email-display fw-semibold text-secondary small">email@example.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="row g-4 mb-4">
+                    <!-- Balance -->
+                    <div class="col-md-4">
+                        <div class="card-stat stat-balance animate-fade-in">
+                            <i class="bi bi-piggy-bank stat-icon"></i>
+                            <div>Net Balance</div>
+                            <div class="stat-value">$<span id="balanceValue">0.00</span></div>
+                            <small>Available savings</small>
+                        </div>
+                    </div>
+                    <!-- Income -->
+                    <div class="col-md-4">
+                        <div class="card-stat stat-income animate-fade-in" style="animation-delay: 0.1s;">
+                            <i class="bi bi-arrow-up-circle stat-icon"></i>
+                            <div>Total Income</div>
+                            <div class="stat-value">$<span id="incomeValue">0.00</span></div>
+                            <small>Total money earnings</small>
+                        </div>
+                    </div>
+                    <!-- Expense -->
+                    <div class="col-md-4">
+                        <div class="card-stat stat-expense animate-fade-in" style="animation-delay: 0.2s;">
+                            <i class="bi bi-arrow-down-circle stat-icon"></i>
+                            <div>Total Expenses</div>
+                            <div class="stat-value">$<span id="expenseValue">0.00</span></div>
+                            <small>Total money spent</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions & Recent Transactions -->
+                <div class="row g-4 mb-4">
+                    <!-- Quick Actions -->
+                    <div class="col-lg-4">
+                        <div class="glass-card p-4 h-100 animate-fade-in" style="animation-delay: 0.3s;">
+                            <h4 class="mb-3">Quick Actions</h4>
+                            <p class="text-muted-custom small">Easily log new financial data dynamically below</p>
+                            <div class="d-grid gap-3 mt-4">
+                                <a href="income.html" class="btn btn-success p-3 rounded-3 text-start d-flex align-items-center">
+                                    <div class="bg-white text-success rounded-circle p-2 me-3"><i class="bi bi-plus-lg fs-5"></i></div>
+                                    <div>
+                                        <div class="fw-bold">Record Income</div>
+                                        <small class="text-white-50 small">Log salary, freelance pay...</small>
+                                    </div>
+                                </a>
+                                <a href="expense.html" class="btn btn-danger p-3 rounded-3 text-start d-flex align-items-center">
+                                    <div class="bg-white text-danger rounded-circle p-2 me-3"><i class="bi bi-dash-lg fs-5"></i></div>
+                                    <div>
+                                        <div class="fw-bold">Record Expense</div>
+                                        <small class="text-white-50 small">Log food, rent, shopping bills...</small>
+                                    </div>
+                                </a>
+                                <a href="reports.html" class="btn btn-outline-primary btn-custom p-3 text-start d-flex align-items-center justify-content-between">
+                                    <span><i class="bi bi-pie-chart me-2"></i> View Monthly Reports</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions -->
+                    <div class="col-lg-8">
+                        <div class="glass-card p-4 h-100 animate-fade-in" style="animation-delay: 0.4s;">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h4 class="mb-0">Recent Transactions</h4>
+                                <a href="reports.html" class="text-decoration-none small fw-semibold">View All</a>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover table-custom" id="recentTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Type</th>
+                                            <th>Category</th>
+                                            <th>Amount</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentTransactionsBody">
+                                        <!-- Will be filled dynamically by JavaScript -->
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-4">No recent transactions.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Authentication verification JS -->
+    <script src="js/auth.js"></script>
+    <!-- Page Logic JS -->
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
